@@ -17,6 +17,7 @@ Free Swedish government APIs. All CC0 or equivalent. Most need no auth.
 | School unit lookup (address, GPS, rector) | **Skolverket** | [references/skolverket.md](references/skolverket.md) |
 | Curricula, subjects, courses | **Skolverket Syllabus** | [references/skolverket.md](references/skolverket.md) |
 | Population/demographics, education levels | **SCB PxWebApi v2** | [references/scb.md](references/scb.md) |
+| All other SCB data (GDP, CPI, trade, energy, housing...) | **SCB PxWebApi v2** | [references/scb-all-subjects.md](references/scb-all-subjects.md) |
 | Municipality/county codes | Kolada or reference file | [references/municipalities.md](references/municipalities.md) |
 
 ### Other Government APIs
