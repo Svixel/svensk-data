@@ -1,23 +1,38 @@
 ---
 name: swedish-open-data
-description: Query free Swedish government APIs for school and education data (Kolada, Skolverket, SCB). Use when fetching Swedish school statistics, municipal KPIs, education metrics, school registry data, curricula, or population education levels. Triggers on mentions of SCB, Skolverket, Kolada, Swedish schools, kommun statistics, meritvarde, betyg, grundskola, gymnasium, or Swedish education data.
+description: Query free Swedish government open data APIs covering schools, municipal KPIs, weather, transport, companies, police events, jobs, health, environment, elections, exchange rates, and electricity prices. Sources include Kolada, Skolverket, SCB, SMHI, Trafikverket, Riksbanken, Polisen, Bolagsverket, JobTech, Lantmateriet, Socialstyrelsen, Naturvardsverket, and more. Use when working with any Swedish public data, statistics, or government APIs.
 ---
 
 # Swedish Open Data APIs
 
-Free, no-auth APIs for Swedish school and education data. All CC0 licensed.
+Free Swedish government APIs. All CC0 or equivalent. Most need no auth.
 
 ## API Selection Guide
 
+### Municipal & School Data
 | Need | Use | Reference |
 |---|---|---|
-| School performance KPIs (grades, costs, teachers, satisfaction) | **Kolada** | [references/kolada.md](references/kolada.md) |
-| School unit lookup (address, GPS, rector, status) | **Skolverket School Registry** | [references/skolverket.md](references/skolverket.md) |
-| Curricula, subjects, courses, grading criteria | **Skolverket Syllabus** | [references/skolverket.md](references/skolverket.md) |
-| Study paths, programs, geo-search for schools | **Skolverket Planned Educations** | [references/skolverket.md](references/skolverket.md) |
-| Population education levels, raw demographic tables | **SCB PxWebApi v2** | [references/scb.md](references/scb.md) |
-| Municipal comparison figures (school-specific) | **Skolverket PxWeb** | [references/skolverket.md](references/skolverket.md) |
-| Municipality/county code lookup | Kolada search or reference file | [references/municipalities.md](references/municipalities.md) |
+| School KPIs (grades, costs, teachers) | **Kolada** | [references/kolada.md](references/kolada.md) |
+| Non-school municipal KPIs (elderly, economy, environment, health...) | **Kolada** | [references/kolada-all-domains.md](references/kolada-all-domains.md) |
+| School unit lookup (address, GPS, rector) | **Skolverket** | [references/skolverket.md](references/skolverket.md) |
+| Curricula, subjects, courses | **Skolverket Syllabus** | [references/skolverket.md](references/skolverket.md) |
+| Population/demographics, education levels | **SCB PxWebApi v2** | [references/scb.md](references/scb.md) |
+| Municipality/county codes | Kolada or reference file | [references/municipalities.md](references/municipalities.md) |
+
+### Other Government APIs
+| Need | Use | Reference |
+|---|---|---|
+| Weather, forecasts, hydrology | **SMHI** | [references/other-apis.md](references/other-apis.md) |
+| Transport, trains, roads, ferries | **Trafikverket** (free key) | [references/other-apis.md](references/other-apis.md) |
+| Exchange rates, interest rates | **Riksbanken** | [references/other-apis.md](references/other-apis.md) |
+| Police events/incidents | **Polisen** | [references/other-apis.md](references/other-apis.md) |
+| Company registry data | **Bolagsverket** (free OAuth) | [references/other-apis.md](references/other-apis.md) |
+| Job ads, occupations, labour market | **JobTech** (free key) | [references/other-apis.md](references/other-apis.md) |
+| Maps, geodata, aerial photos | **Lantmateriet** (free key) | [references/other-apis.md](references/other-apis.md) |
+| Health statistics | **Socialstyrelsen** (PxWeb) | [references/other-apis.md](references/other-apis.md) |
+| Protected areas, air quality | **Naturvardsverket** | [references/other-apis.md](references/other-apis.md) |
+| Electricity spot prices | **Elpriset Just Nu** | [references/other-apis.md](references/other-apis.md) |
+| Election results | **Valmyndigheten** (downloads) | [references/other-apis.md](references/other-apis.md) |
 
 ## Quick Start: Common Tasks
 
@@ -60,20 +75,26 @@ For complete KPI lists, search tips, and response formats: read [references/kola
 
 ## API Base URLs
 
-| API | Base URL |
-|---|---|
-| Kolada | `https://api.kolada.se/v2/` |
-| Skolverket Syllabus | `https://api.skolverket.se/syllabus/v1/` |
-| Skolverket School Registry | `https://api.skolverket.se/skolenhetsregistret/v2/` |
-| Skolverket Planned Educations | `https://api.skolverket.se/planned-educations/v3/` |
-| Skolverket Susa-navet | `https://api.skolverket.se/susa-navet/` |
-| Skolverket PxWeb | `https://statistikdatabasen.skolverket.se/PxWeb/api/v1/sv/Skolverkets_statistikdatabas/` |
-| SCB PxWebApi v2 | `https://statistikdatabasen.scb.se/api/v2/` |
+| API | Base URL | Auth |
+|---|---|---|
+| Kolada | `https://api.kolada.se/v2/` | None |
+| Skolverket (6 APIs) | `https://api.skolverket.se/...` | None |
+| SCB PxWebApi v2 | `https://statistikdatabasen.scb.se/api/v2/` | None |
+| SMHI | `https://opendata-download-metobs.smhi.se/api` | None |
+| Trafikverket | `https://api.trafikinfo.trafikverket.se/v2/data.json` | Free key |
+| Riksbanken | `https://api.riksbank.se/swea/v1/` | Optional key |
+| Polisen | `https://polisen.se/api/` | None |
+| Bolagsverket | Via WSO2 portal | Free OAuth |
+| JobTech | `https://jobsearch.api.jobtechdev.se/` | Free key |
+| Lantmateriet | `https://api.lantmateriet.se/open/...` | Free key |
+| Socialstyrelsen | `https://sdb.socialstyrelsen.se/` | None |
+| Naturvardsverket | `https://geodata.naturvardsverket.se/...` | None |
+| Elpriset | `https://www.elprisetjustnu.se/api/v1/prices/` | None |
 
 ## Important Notes
 
-- Kolada is the best single source for school performance comparisons (aggregates Skolverket + SCB + Skolinspektionen)
-- SCB grundskola tables (UF0104) only cover 1997-2006. For recent school data, use Skolverket or Kolada
+- Kolada is the single best source for municipal comparisons (5000+ KPIs across all domains)
 - SCB PxWebApi v2 rate limit: 30 req/10s, max 150k cells/request
-- Use `WebFetch` or `curl` via Bash to call these APIs -- they return JSON
+- Trafikverket uses POST with XML body (unlike the rest which are GET/JSON)
 - Municipality codes are 4-digit (e.g., `0180` = Stockholm). Look up via Kolada or [references/municipalities.md](references/municipalities.md)
+- Use `WebFetch` or `curl` via Bash to call these APIs
